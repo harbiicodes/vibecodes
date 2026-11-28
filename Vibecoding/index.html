@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SugboDrive | Toyota Car Rental in Cebu</title>
+  <meta name="description" content="Rent a Toyota in Cebu for island adventures and family trips. Your ride, your Sugbo adventure.">
+
+  <!-- Fonts: Kanit (racing headline), Kaushan Script (brush accent), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Kanit:ital,wght@1,700;1,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HERO: menu, headline, booking bar ===== -->
+  <header class="hero">
+    <div class="container">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__logo" href="index.html" aria-label="SugboDrive home">
+          <img src="img/logo.png" alt="SugboDrive Car Rental">
+        </a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="units.html">Available units</a></li>
+          <li><a href="#trips">Trips</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a class="btn nav__cta" href="units.html">Book a car</a>
+      </nav>
+    </div>
+
+    <div class="container hero__content">
+      <h1 class="headline">
+        <span class="headline__top">Your ride</span>
+        <span class="headline__script">Your Sugbo</span>
+        <span class="headline__bottom">Adventure.</span>
+      </h1>
+      <p class="hero__text">Toyota rentals for island adventures and family trips, from city streets to the south and north roads of Cebu.</p>
+      <div class="hero__actions">
+        <a class="btn" href="units.html">See available units</a>
+        <a class="btn btn--ghost" href="#trips">Plan a trip</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <form class="booking" action="units.html" method="get">
+        <div class="field">
+          <label for="pickup-place">Pick-up location</label>
+          <select id="pickup-place" name="place">
+            <option>Mactan-Cebu Airport</option>
+            <option>Cebu City</option>
+            <option>Mandaue</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pickup-date">Pick-up date</label>
+          <input type="date" id="pickup-date" name="pickup" required>
+        </div>
+        <div class="field">
+          <label for="return-date">Return date</label>
+          <input type="date" id="return-date" name="return" required>
+        </div>
+        <div class="field">
+          <label for="car-type">Car type</label>
+          <select id="car-type" name="type">
+            <option value="">Any Toyota</option>
+            <option>Hatchback</option>
+            <option>Sedan</option>
+            <option>MPV</option>
+            <option>SUV</option>
+            <option>Pickup</option>
+            <option>Van</option>
+          </select>
+        </div>
+        <button class="btn booking__submit" type="submit">Check availability</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== POPULAR CARS: cards are built by main.js from the list of cars ===== -->
+    <section class="section" id="popular" aria-labelledby="popular-title">
+      <div class="container">
+        <p class="section__eyebrow">Customer favorites</p>
+        <h2 class="section__title" id="popular-title">Most rented Toyotas</h2>
+        <p class="section__sub">The cars our customers book again and again for their Cebu trips.</p>
+
+        <div class="cards" id="popular-cars"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRIPS: each card opens the units page with a search already filled in ===== -->
+    <section class="section section--dark" id="trips" aria-labelledby="trips-title">
+      <div class="container">
+        <p class="section__eyebrow">Made for Cebu</p>
+        <h2 class="section__title" id="trips-title">Where will you go?</h2>
+        <p class="section__sub">Pick a car for the kind of trip you have in mind.</p>
+
+        <div class="trips">
+          <a class="trip" href="units.html?q=adventure">
+            <h3 class="trip__title">Island adventures</h3>
+            <p class="trip__text">Waterfalls, canyons and mountain roads need a ride that can handle them.</p>
+          </a>
+          <a class="trip" href="units.html?q=family">
+            <h3 class="trip__title">Family trips</h3>
+            <p class="trip__text">Roomy seats, space for luggage and a smooth ride for everyone.</p>
+          </a>
+          <a class="trip" href="units.html?q=group">
+            <h3 class="trip__title">Group getaways</h3>
+            <p class="trip__text">Vans for barkada outings, reunions and day tours around the province.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="section__eyebrow">How it works</p>
+        <h2 class="section__title" id="how-title">Booked in four steps.</h2>
+        <p class="section__sub">No long forms, no hidden steps.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3 class="step__title">Choose dates</h3>
+            <p class="step__text">Tell us when and where you need the car.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3 class="step__title">Pick your Toyota</h3>
+            <p class="step__text">Compare cars by seats and trip type.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3 class="step__title">Confirm</h3>
+            <p class="step__text">Reserve online or message us.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3 class="step__title">Hit the road</h3>
+            <p class="step__text">Pick up and start exploring Cebu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="section section--cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <h2 class="cta__title" id="cta-title">Ready to explore Sugbo?</h2>
+          <a class="btn btn--dark" href="units.html">Book your Toyota</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER / CONTACT: replace the [YOUR ...] placeholders ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <a class="footer__logo" href="index.html" aria-label="SugboDrive home">
+            <img src="img/logo.png" alt="SugboDrive Car Rental">
+          </a>
+          <p class="footer__tagline">Toyota car rentals in Cebu, Philippines.</p>
+        </div>
+        <address class="footer__contact">
+          <span>[YOUR PHONE]</span>
+          <span>[YOUR EMAIL]</span>
+          <span>[YOUR ADDRESS]</span>
+        </address>
+      </div>
+      <p class="footer__copy">&copy; 2026 SugboDrive Car Rental. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
