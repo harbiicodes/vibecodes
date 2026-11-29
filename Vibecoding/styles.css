@@ -1,3 +1,9 @@
+/* =========================================================
+   SugboDrive - styles.css
+   1. Tokens  2. Base  3. Buttons  4. Hero + menu  5. Booking bar  6. Sections  7. Car cards
+   8. Tourist spots  9. How it works  10. Call to action  11. Footer  12. Units page  13. Compare bar + window  14. Motion (effects.js)  15. About us + map
+   ========================================================= */
+
 /* 1. TOKENS: change a color or font here and it updates everywhere */
 :root {
   --red: #d90010;
@@ -73,11 +79,13 @@ a { color: inherit; text-decoration: none; }
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 780px;
+  min-height: 100vh;
+  min-height: 100svh; /* fills the visible screen, so the booking bar is seen right away */
   color: var(--white);
-  background:
-    linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.35) 45%, rgba(8, 8, 10, 0.9) 100%),
-    url('img/bg.jpg') center / cover no-repeat;
+  background: var(--ink); /* the photo itself is the .hero::after layer in section 14, so it can move */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
 .nav {
@@ -85,9 +93,9 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 0;
+  padding: 16px 0;
 }
-.nav__logo img { height: 64px; width: auto; }
+.nav__logo img { height: 60px; width: auto; }
 
 .nav__menu {
   display: flex;
@@ -124,8 +132,8 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 48px;
-  padding-bottom: 32px;
+  padding-top: 16px;
+  padding-bottom: clamp(16px, 3vh, 32px);
 }
 
 .headline {
@@ -133,7 +141,7 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(2.6rem, 7vw, 4.9rem);
+  font-size: clamp(2.4rem, min(7vw, 9vh), 4.9rem);
   line-height: 1;
   text-transform: uppercase;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
@@ -154,7 +162,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero__text {
   max-width: 560px;
-  margin: 20px 0 32px;
+  margin: clamp(10px, 2vh, 20px) 0 clamp(16px, 3vh, 28px);
   font-size: 19px;
   font-style: italic;
   font-weight: 500;
@@ -168,7 +176,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: repeat(4, 1fr) auto;
   gap: 16px;
   align-items: end;
-  margin-bottom: 48px;
+  margin-bottom: clamp(20px, 4vh, 40px);
   padding: 20px;
   border-radius: var(--radius);
   background: var(--white);
@@ -337,38 +345,6 @@ a { color: inherit; text-decoration: none; }
 .section--dark .section__eyebrow { color: var(--red-bright); }
 .section--dark .section__sub { color: #d0d0d6; }
 
-.trips {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.trip {
-  display: block;
-  padding: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 28px;
-  transition: border-color 0.2s, background 0.2s;
-}
-.trip:hover {
-  border-color: var(--red-bright);
-  background: rgba(255, 255, 255, 0.04);
-}
-.trip__title {
-  margin: 0 0 16px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  font-size: 24px;
-  text-transform: uppercase;
-}
-.trip__text {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.65;
-  color: #dcdce2;
-}
-
-
 /* 9. HOW IT WORKS */
 .steps {
   display: grid;
@@ -405,8 +381,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 
-/* 10. CALL TO ACTION (.section--cta has its own padding: top 0, since the block above already has 96px) */
-.section--cta { padding: 0 0 96px; }
+/* 10. CALL TO ACTION */
+.section--cta { padding: 96px 0; }
 .cta {
   display: flex;
   align-items: center;
@@ -589,21 +565,21 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   top: 14px;
   right: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   color: var(--grey);
-  font: 600 16px var(--font-body);
+  font: 22px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, scale 0.2s;
 }
-.compare-btn:hover:not(:disabled) { background: var(--white); color: var(--ink); }
+.compare-btn:hover:not(:disabled) { background: var(--white); color: var(--ink); scale: 1.08; }
 .compare-btn.is-added { background: var(--red); color: var(--white); }
 .compare-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -766,11 +742,9 @@ body.no-scroll { overflow: hidden; }
   .units { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .trips { grid-template-columns: 1fr; }
-  .trip { padding: 32px; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .cta { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
-  .section--cta { padding-bottom: 64px; }
+  .section--cta { padding: 64px 0; }
   .section--page { padding: 40px 0 64px; }
   .compare-bar__clear { margin-left: 0; }
 }
@@ -786,4 +760,662 @@ body.no-scroll { overflow: hidden; }
 }
 @media (max-width: 520px) {
   .steps { grid-template-columns: 1fr; }
+}
+
+
+/* 14. MOTION (works together with effects.js)
+   Everything here is off for people who ask their device to reduce motion,
+   and the cursor effects only run when there is a real mouse. */
+
+/* Hero: the photo layer moves a little against the cursor, a red glow follows it.
+   effects.js sets --nx and --ny (-0.5 to 0.5) and --mx and --my (cursor position). */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.35) 45%, rgba(8, 8, 10, 0.9) 100%),
+    url('img/bg.jpg') center / cover no-repeat;
+  translate: calc(var(--nx, 0) * -56px) calc(var(--ny, 0) * -36px);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(380px circle at var(--mx, 60%) var(--my, 40%), rgba(255, 45, 54, 0.3), rgba(255, 45, 54, 0.08) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.hero.is-hover::before { opacity: 1; }
+
+/* Headline: each line moves a different amount, the script line also tilts */
+.headline__top    { translate: calc(var(--nx, 0) * -28px) calc(var(--ny, 0) * -16px); }
+.headline__script { translate: calc(var(--nx, 0) * 44px)  calc(var(--ny, 0) * 24px); rotate: calc(var(--nx, 0) * 6deg); }
+.headline__bottom { translate: calc(var(--nx, 0) * -14px) calc(var(--ny, 0) * -8px); }
+
+/* Headline entrance: one quick racing-style slide on page load */
+@keyframes line-in {
+  from { opacity: 0; transform: translateX(-56px) skewX(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes script-in {
+  from { opacity: 0; transform: translateX(-56px) skewX(-10deg) rotate(-3deg); }
+  to   { opacity: 1; transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline span { animation: line-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .headline__top    { animation-delay: 0.1s; }
+  .headline__script { animation-name: script-in; animation-delay: 0.3s; }
+  .headline__bottom { animation-delay: 0.5s; }
+}
+
+/* Buttons lean slightly toward the cursor (effects.js sets "translate") */
+.btn { transition: background 0.2s, translate 0.2s ease-out; }
+
+/* Car cards: tilt toward the cursor, with a light glare that follows it */
+.card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, box-shadow 0.2s;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.32), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.card.is-tilting { box-shadow: 0 24px 44px rgba(10, 10, 13, 0.18); }
+.card.is-tilting::after { opacity: 1; }
+
+/* Scroll reveal: headings and steps fade up each time they enter the screen (effects.js adds .reveal) */
+.fx .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.fx .reveal.is-in { opacity: 1; transform: none; }
+/* No delay when resetting, so it is ready to play again */
+.fx .reveal:not(.is-in) { transition-delay: 0ms; }
+
+/* Road between the four steps: it draws itself and a car drives along it as you scroll */
+.steps-wrap { position: relative; }
+.road {
+  position: absolute;
+  top: 33px;
+  left: 33px;
+  right: calc(25% - 57px); /* ends at the centre of circle 4 */
+  height: 0;
+}
+.road__track,
+.road__fill {
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  height: 3px;
+}
+.road__track {
+  right: 0;
+  background: repeating-linear-gradient(90deg, #c4c4cc 0 14px, transparent 14px 26px);
+}
+.road__fill {
+  width: calc(var(--p, 0) * 100%);
+  background: repeating-linear-gradient(90deg, var(--red) 0 14px, transparent 14px 26px);
+}
+.road__car {
+  position: absolute;
+  top: 0;
+  left: calc(var(--p, 0) * 100%);
+  translate: -50% -88%;
+  color: var(--red);
+  line-height: 0;
+}
+.step__num { position: relative; z-index: 1; }
+.steps.road-on .step__num {
+  background: #aeaeb8;
+  transition: background 0.4s, scale 0.4s;
+}
+.steps.road-on .step.is-lit .step__num { background: var(--red); scale: 1.08; }
+
+
+/* 15. ABOUT US + MAP */
+.section--light { background: var(--white); }
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.about__label {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.about__statement {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.work {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid #d9dce6;
+}
+.work__item:first-child { padding-top: 0; border-top: 0; }
+.work__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.work__text {
+  max-width: 480px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--grey);
+}
+
+/* Map: a sample drawing for now (see the comment in index.html for how to swap in Google Maps) */
+.map {
+  position: relative;
+  height: 440px;
+  margin-top: 64px;
+  overflow: hidden;
+  border: 1px solid #e3e3e8;
+  border-radius: 32px;
+  background: #eceff2;
+}
+.map svg,
+.map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.map__card {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: min(320px, calc(100% - 48px));
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 16px 40px rgba(10, 10, 13, 0.18);
+}
+.map__name {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.map__line { margin: 0 0 6px; color: var(--grey); }
+.map__card .btn { margin-top: 14px; min-height: 44px; padding: 0 22px; }
+
+.map__pulse { transform-box: fill-box; transform-origin: center; }
+@keyframes map-pulse {
+  from { transform: scale(0.6); opacity: 0.6; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map__pulse { animation: map-pulse 2.2s ease-out infinite; }
+}
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 700px) {
+  .map { height: 480px; margin-top: 48px; border-radius: 24px; }
+  .map__card { top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; }
+}
+
+
+/* Stickers: emoji tiles and chips in the About section (they wiggle straight when you point at them) */
+.sticker {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--white);
+  border-radius: 18px;
+  background: #fbe9ea;
+  box-shadow: 0 6px 14px rgba(10, 10, 13, 0.14), 0 0 0 1px #f0cfd2;
+  font: 30px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  rotate: -6deg;
+  transition: rotate 0.25s, scale 0.25s;
+}
+.work__item:nth-child(2) .sticker { rotate: 5deg; }
+.work__item:nth-child(3) .sticker { rotate: -4deg; }
+.work__item:hover .sticker { rotate: 0deg; scale: 1.12; }
+
+.about__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about__chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fbe9ea;
+  box-shadow: 0 0 0 1px #f0cfd2;
+  color: #8a0a12;
+  font-size: 15px;
+  font-weight: 600;
+  rotate: -3deg;
+  transition: rotate 0.25s, scale 0.25s;
+}
+.about__chip:nth-child(2) { rotate: 2deg; }
+.about__chip:nth-child(3) { rotate: -2deg; }
+.about__chip:hover { rotate: 0deg; scale: 1.06; }
+.about__chip span,
+.about__chip { font-family: var(--font-body); }
+.about__chip span { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .about__chip { transition: none; }
+}
+
+
+/* 16. CONTACT BUTTON + CONTACT WINDOW */
+/* Headset button in the menu: sits between "About us" and "Book a car" */
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.nav__contact {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.nav__contact:hover { background: rgba(255, 255, 255, 0.14); }
+
+.btn--quiet { background: #f1f1f4; color: var(--ink); }
+.btn--quiet:hover { background: #e4e4e9; }
+
+@media (max-width: 900px) {
+  /* phone: headset button sits next to the Menu button */
+  .nav__actions { order: 1; margin-left: auto; }
+  .nav__toggle { order: 2; }
+}
+
+
+/* Contact window ("talk"): a dark road-style header, line tabs, and the number on a license plate */
+.talk {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 28px;
+  background: var(--white);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+}
+.talk__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 16px 28px;
+  background: var(--ink);
+}
+.talk__logo { height: 44px; width: auto; }
+.talk__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.talk__close:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* A strip of road with a dashed centre line; the dashes drive past once when the window opens */
+.talk__road {
+  height: 16px;
+  background-color: #1d1d23;
+  background-image: repeating-linear-gradient(90deg, var(--white) 0 20px, transparent 20px 40px);
+  background-size: 40px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 center;
+}
+@keyframes road-drive { to { background-position: -40px center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .talk__road { animation: road-drive 0.8s linear 2; }
+}
+
+.talk__body { padding: 28px; }
+.talk__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.talk__sub { margin: 0; color: var(--grey); }
+
+.lanes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0;
+  padding: 6px;
+  border-radius: 28px;
+  background: #f1f1f4;
+}
+.lane {
+  flex: 1 1 0;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: 600 16px var(--font-body);
+  color: var(--grey);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lane:hover { color: var(--ink); }
+.lane[aria-selected="true"] { background: var(--red); color: var(--white); }
+
+.talk__desc { margin: 0 0 14px; color: var(--grey); }
+
+.plate-wrap {
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  border-radius: 20px;
+  background: #f1f1f4;
+}
+.plate {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px 34px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 10px 22px rgba(10, 10, 13, 0.18);
+}
+/* the two screws */
+.plate::before,
+.plate::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9a9aa3);
+  box-shadow: 0 0 0 1px #6b6b73;
+}
+.plate::before { left: 11px; }
+.plate::after { right: 11px; }
+.plate__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.plate__number {
+  font-size: clamp(1.15rem, 5.6vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fbe9ea;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.note__icons { display: flex; flex: none; gap: 6px; padding-top: 2px; color: var(--red); }
+
+.talk .btn--quiet { width: 100%; margin-top: 14px; gap: 10px; }
+
+@media (max-width: 520px) {
+  .talk__top { padding-left: 20px; }
+  .talk__body { padding: 22px 20px 24px; }
+  .plate { padding-left: 28px; padding-right: 28px; }
+}
+
+
+/* 17. TOURIST SPOTS (inside the dark "Where will you go?" section) */
+.spots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.spot {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  background: #131318;
+}
+/* Photo with the place name on it */
+.spot__photo {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, #2a1215, #2a1215 14px, #34161a 14px, #34161a 28px);
+}
+.spot__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.spot:hover .spot__photo img { transform: scale(1.06); }
+.spot__photo::after { /* dark fade so the name is readable on any photo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.35) 0%, transparent 35%, rgba(8, 8, 10, 0.82) 100%);
+  pointer-events: none;
+}
+.spot__ph { /* shown while a spot has no photo yet */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e9b8bc;
+}
+.spot__area {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 10, 13, 0.62);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.spot__name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 18px 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.spot__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+.spot__pitch { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #d6d6dc; }
+.spot__drive { margin: 0 0 18px; font-size: 14px; color: #9d9da6; }
+
+/* The suggested vehicle, the main call to action of each card */
+.ride {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 45, 54, 0.4);
+  border-radius: 16px;
+  background: rgba(255, 45, 54, 0.1);
+}
+.ride > div { min-width: 0; }
+.ride__img { flex: none; width: 76px; height: 50px; object-fit: contain; }
+.ride__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+.ride__name {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.ride__why { margin: 12px 0 18px; font-size: 14.5px; line-height: 1.55; color: #cfcfd6; }
+.spot .btn { width: 100%; margin-top: auto; }
+
+@media (max-width: 900px) {
+  .spots { grid-template-columns: 1fr; }
+  .spot__photo { aspect-ratio: 16 / 10; }
+}
+
+
+/* 18. UNIT WINDOW: the car's information, shown when Reserve is clicked on a car card */
+.unit {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 28px;
+  background: var(--white);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+}
+.unit .card__photo { height: 240px; }
+.unit__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.unit__close:hover { background: var(--white); }
+.unit__body { padding: 24px 28px 28px; }
+.unit__type {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c8000d;
+}
+.unit__name {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.unit__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  margin: 0 0 22px;
+}
+.unit__specs div { padding: 10px 0; border-bottom: 1px solid #e3e3e8; }
+.unit__specs dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+.unit__specs dd { margin: 2px 0 0; font-weight: 700; }
+.unit__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.unit__price { font-size: 20px; font-weight: 700; }
+.unit__hint { margin: 14px 0 0; font-size: 14px; color: var(--grey); }
+
+@media (max-width: 520px) {
+  .unit .card__photo { height: 200px; }
+  .unit__body { padding: 20px 20px 24px; }
 }

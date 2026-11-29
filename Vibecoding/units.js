@@ -1,3 +1,9 @@
+/* =========================================================
+   SugboDrive - units.js (for units.html)
+   1. Mobile menu  2. Cars  3. Page elements  4. Show cards (search + sort)
+   5. Compare bar  6. Compare window  7. Start
+   ========================================================= */
+
 // 1. MOBILE MENU: same as main.js
 const menuButton = document.querySelector('.nav__toggle');
 const menu = document.querySelector('#nav-menu');
@@ -8,19 +14,19 @@ menuButton.addEventListener('click', () => {
 });
 
 // 2. CARS: edit this list to change what shows up. Add a photo by putting the
-//    file in img/cars/ and writing its path, e.g. photo: 'img/cars/vios.jpg'
+//    Add a photo by putting the file in the img folder and writing its path, e.g. photo: 'img/vios.png'
 //    (check the seats, fuel and transmission, they are common specs, not your exact units)
 const MAX_COMPARE = 2; // how many cars can be compared at once
 
 const cars = [
-  { name: 'Toyota Wigo',          type: 'Hatchback', seats: 5,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'City driving',     photo: 'img/wigo.png', price: '₱1,700' },
-  { name: 'Toyota Vios',          type: 'Sedan',     seats: 5,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Small family trips', photo: 'img/vios.png', price: '₱1,800' },
-  { name: 'Toyota Avanza',        type: 'MPV',       seats: 7,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Family trips',     photo: 'img/avanza.png', price: '₱2,500' },
-  { name: 'Toyota Innova',        type: 'MPV',       seats: 7,  transmission: 'Automatic', fuel: 'Diesel',   bestFor: 'Family trips',     photo: 'img/innova.png', price: '₱3,000' },
-  { name: 'Toyota Rush',          type: 'SUV',       seats: 7,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Island adventure', photo: 'img/rush.png', price: '₱2,700' },
-  { name: 'Toyota Fortuner',      type: 'SUV',       seats: 7,  transmission: 'Automatic', fuel: 'Diesel',   bestFor: 'Island adventure', photo: 'img/fortuner.png', price: '₱3,800' },
-  { name: 'Toyota Hilux',         type: 'Pickup',    seats: 5,  transmission: 'Manual',    fuel: 'Diesel',   bestFor: 'Island adventure', photo: 'img/hilux.png', price: '₱4,000' },
-  { name: 'Toyota Hiace Commuter', type: 'Van',      seats: 15, transmission: 'Manual',    fuel: 'Diesel',   bestFor: 'Group getaways',   photo: 'img/hiace.png', price: '₱5,000' }
+  { name: 'Toyota Wigo',          type: 'Hatchback', seats: 5,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'City driving',     photo: 'img/wigo.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Vios',          type: 'Sedan',     seats: 5,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Small family trips', photo: 'img/vios.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Avanza',        type: 'MPV',       seats: 7,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Family trips',     photo: 'img/avanza.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Innova',        type: 'MPV',       seats: 7,  transmission: 'Automatic', fuel: 'Diesel',   bestFor: 'Family trips',     photo: 'img/innova.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Rush',          type: 'SUV',       seats: 7,  transmission: 'Automatic', fuel: 'Gasoline', bestFor: 'Island adventure', photo: 'img/rush.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Fortuner',      type: 'SUV',       seats: 7,  transmission: 'Automatic', fuel: 'Diesel',   bestFor: 'Island adventure', photo: 'img/fortuner.png', price: '[YOUR PRICE]' },
+  { name: 'Toyota Hilux',         type: 'Pickup',    seats: 5,  transmission: 'Manual',    fuel: 'Diesel',   bestFor: 'Island adventure', photo: null, price: '[YOUR PRICE]' },
+  { name: 'Toyota Hiace Commuter', type: 'Van',      seats: 15, transmission: 'Manual',    fuel: 'Diesel',   bestFor: 'Group getaways',   photo: null, price: '[YOUR PRICE]' }
 ];
 
 // Search words for each car (so "van" finds the Hiace, but not the Avanza)
@@ -58,9 +64,9 @@ const modalCars = document.querySelector('#compare-cars');
 
 // 4. SHOW CARDS: filter by the search words, then sort
 function cardHtml(car) {
-  // Show the photo if there is one, otherwise a labelled placeholder
+  // Show the photo if there is one, otherwise a labelled placeholder (also if the file name is wrong)
   const photo = car.photo
-    ? `<img src="${car.photo}" alt="${car.name}">`
+    ? `<img src="${car.photo}" alt="${car.name}" loading="lazy" onerror="console.warn('Photo not found:', this.src); this.outerHTML='<span>Photo: ${car.name}</span>'">`
     : `<span>Photo: ${car.name}</span>`;
 
   const tags = [`${car.seats} seats`, car.transmission, car.fuel]
@@ -71,7 +77,7 @@ function cardHtml(car) {
     <article class="card">
       <div class="card__photo">
         <span class="card__badge card__badge--available">Available</span>
-        <button class="compare-btn" type="button" data-car="${car.name}" aria-pressed="false" aria-label="Compare ${car.name}">Compare</button>
+        <button class="compare-btn" type="button" data-car="${car.name}" aria-pressed="false" aria-label="Compare ${car.name}" title="Compare">⚖️</button>
         ${photo}
       </div>
       <div class="card__body">
@@ -80,7 +86,7 @@ function cardHtml(car) {
         <ul class="card__tags">${tags}</ul>
         <div class="card__footer">
           <span class="card__price">${car.price} / day</span>
-          <a class="btn" href="index.html#contact">Reserve</a>
+          <button class="btn" type="button" data-unit="${car.name}">Reserve</button>
         </div>
       </div>
     </article>`;
@@ -132,7 +138,8 @@ function refreshCompareButtons() {
     button.classList.toggle('is-added', added);
     button.setAttribute('aria-pressed', String(added));
     button.disabled = !added && compareList.length >= MAX_COMPARE;
-    button.innerHTML = added ? `${checkIcon} Added` : 'Compare';
+    button.innerHTML = added ? checkIcon : '⚖️'; // emoji when not picked, a check when added
+    button.title = added ? 'Added, click to remove' : 'Compare';
   });
 }
 
@@ -169,8 +176,9 @@ clearButton.addEventListener('click', () => {
 let lastFocused = null;
 
 function compareColumn(car) {
+  // Show the photo if there is one, otherwise a labelled placeholder (also if the file name is wrong)
   const photo = car.photo
-    ? `<img src="${car.photo}" alt="${car.name}">`
+    ? `<img src="${car.photo}" alt="${car.name}" loading="lazy" onerror="console.warn('Photo not found:', this.src); this.outerHTML='<span>Photo: ${car.name}</span>'">`
     : `<span>Photo: ${car.name}</span>`;
 
   const rows = [
@@ -187,7 +195,7 @@ function compareColumn(car) {
       <div class="card__photo">${photo}</div>
       <h3 class="compare-car__name">${car.name}</h3>
       <dl class="compare-car__rows">${rows}</dl>
-      <a class="btn" href="index.html#contact">Reserve</a>
+      <button class="btn" type="button" data-contact>Reserve</button>
     </article>`;
 }
 
@@ -216,7 +224,9 @@ modal.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (modal.hidden) return;
+  // while the contact window is open on top, it handles Escape and Tab itself
+  const contactWindow = document.querySelector('#contact-modal');
+  if (modal.hidden || (contactWindow && !contactWindow.hidden)) return;
 
   if (event.key === 'Escape') closeModal();
 

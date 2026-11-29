@@ -30,10 +30,15 @@
           <li><a href="units.html">Available units</a></li>
           <li><a href="#trips">Trips</a></li>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About us</a></li>
         </ul>
 
-        <a class="btn nav__cta" href="units.html">Book a car</a>
+        <div class="nav__actions">
+          <button class="nav__contact" type="button" data-contact aria-label="Contact us" title="Contact us">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/><path d="M19 20c0 1.7-2 2.5-5 2.5h-2"/></svg>
+          </button>
+          <a class="btn nav__cta" href="units.html">Book a car</a>
+        </div>
       </nav>
     </div>
 
@@ -103,22 +108,10 @@
       <div class="container">
         <p class="section__eyebrow">Made for Cebu</p>
         <h2 class="section__title" id="trips-title">Where will you go?</h2>
-        <p class="section__sub">Pick a car for the kind of trip you have in mind.</p>
+        <p class="section__sub">Pick a spot in Cebu and see which Toyota fits the road there.</p>
 
-        <div class="trips">
-          <a class="trip" href="units.html?q=adventure">
-            <h3 class="trip__title">Island adventures</h3>
-            <p class="trip__text">Waterfalls, canyons and mountain roads need a ride that can handle them.</p>
-          </a>
-          <a class="trip" href="units.html?q=family">
-            <h3 class="trip__title">Family trips</h3>
-            <p class="trip__text">Roomy seats, space for luggage and a smooth ride for everyone.</p>
-          </a>
-          <a class="trip" href="units.html?q=group">
-            <h3 class="trip__title">Group getaways</h3>
-            <p class="trip__text">Vans for barkada outings, reunions and day tours around the province.</p>
-          </a>
-        </div>
+        <!-- The spot cards are built by main.js (section 4) -->
+        <div class="spots" id="spot-grid"></div>
       </div>
     </section>
 
@@ -154,6 +147,106 @@
       </div>
     </section>
 
+    <!-- ===== ABOUT US: mission, how we work, shop map ===== -->
+    <section class="section section--light" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <p class="section__eyebrow">About us</p>
+        <h2 class="section__title" id="about-title">Made by locals, for your Cebu trip.</h2>
+        <p class="section__sub">SugboDrive is a Toyota rental service based in Cebu.</p>
+
+        <div class="about">
+          <div class="about__mission">
+            <h3 class="about__label">Our mission</h3>
+            <p class="about__statement">To make exploring Cebu easy for everyone, with reliable Toyotas, honest prices and friendly help from people who know the island.</p>
+            <ul class="about__chips" aria-label="Quick facts">
+              <li class="about__chip"><span aria-hidden="true">📍</span> Based in Cebu</li>
+              <li class="about__chip"><span aria-hidden="true">🚙</span> Toyota only</li>
+              <li class="about__chip"><span aria-hidden="true">🏝️</span> Island ready</li>
+            </ul>
+          </div>
+
+          <div class="about__work">
+            <h3 class="about__label">How we work</h3>
+            <ul class="work">
+              <li class="work__item">
+                <span class="sticker" aria-hidden="true">🚙</span>
+                <div>
+                <h4 class="work__title">Cars you can trust</h4>
+                <p class="work__text">Every Toyota is cleaned and checked before it goes out, so you can start your trip without worry.</p>
+                </div>
+              </li>
+              <li class="work__item">
+                <span class="sticker" aria-hidden="true">🏷️</span>
+                <div>
+                <h4 class="work__title">Clear, upfront prices</h4>
+                <p class="work__text">You see the daily rate before you reserve. No surprises when you pick up the car.</p>
+                </div>
+              </li>
+              <li class="work__item">
+                <span class="sticker" aria-hidden="true">🤝</span>
+                <div>
+                <h4 class="work__title">Help from locals</h4>
+                <p class="work__text">Not sure which car fits your route? Message us and we will help you choose.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SAMPLE MAP: later, replace the whole <svg> below with your Google Maps embed, for example:
+             <iframe src="YOUR-GOOGLE-MAPS-EMBED-LINK" title="SugboDrive shop location" loading="lazy" allowfullscreen></iframe>
+             Also put your Google Maps link in the "Get directions" button. -->
+        <div class="map">
+          <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample map showing where the SugboDrive shop is">
+            <rect width="1200" height="460" fill="#eceff2"/>
+            <!-- sea -->
+            <path d="M0 340 C150 310 260 365 420 345 C600 322 700 395 860 385 C1000 377 1100 335 1200 345 L1200 460 L0 460Z" fill="#cde3ee"/>
+            <!-- city blocks and parks -->
+            <rect x="60" y="30" width="170" height="90" rx="12" fill="#e2e6ea"/>
+            <rect x="260" y="40" width="120" height="80" rx="12" fill="#dcebd8"/>
+            <rect x="440" y="30" width="180" height="90" rx="12" fill="#e2e6ea"/>
+            <rect x="900" y="30" width="200" height="80" rx="12" fill="#e2e6ea"/>
+            <rect x="60" y="200" width="200" height="90" rx="12" fill="#e2e6ea"/>
+            <rect x="450" y="215" width="150" height="80" rx="12" fill="#dcebd8"/>
+            <rect x="700" y="205" width="150" height="90" rx="12" fill="#e2e6ea"/>
+            <rect x="940" y="200" width="190" height="90" rx="12" fill="#e2e6ea"/>
+            <!-- roads: grey edge first, white on top -->
+            <g fill="none" stroke-linecap="round">
+              <g stroke="#d3d8de" stroke-width="18">
+                <path d="M-20 160 C200 140 400 200 640 175 S1000 125 1220 160"/>
+                <path d="M300 -10 C340 100 380 230 440 350"/>
+                <path d="M830 -10 C810 120 850 250 890 385"/>
+              </g>
+              <g stroke="#ffffff" stroke-width="14">
+                <path d="M-20 160 C200 140 400 200 640 175 S1000 125 1220 160"/>
+                <path d="M300 -10 C340 100 380 230 440 350"/>
+                <path d="M830 -10 C810 120 850 250 890 385"/>
+              </g>
+              <g stroke="#ffffff" stroke-width="7">
+                <path d="M-10 305 L1210 285"/>
+                <path d="M640 175 L650 340"/>
+                <path d="M120 -10 L140 330"/>
+              </g>
+            </g>
+            <!-- shop pin -->
+            <circle class="map__pulse" cx="640" cy="175" r="14" fill="#d90010" opacity=".3"/>
+            <g transform="translate(640 175)">
+              <path d="M0 0 C-6 -10 -20 -22 -20 -36 A20 20 0 0 1 20 -36 C20 -22 6 -10 0 0Z" fill="#d90010" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="0" cy="-36" r="7" fill="#ffffff"/>
+            </g>
+            <text x="640" y="205" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0a0a0d" stroke="#ffffff" stroke-width="4" paint-order="stroke">SugboDrive</text>
+          </svg>
+
+          <div class="map__card">
+            <h3 class="map__name">Visit our shop</h3>
+            <p class="map__line">[YOUR ADDRESS]</p>
+            <p class="map__line">[YOUR OPENING HOURS]</p>
+            <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CALL TO ACTION ===== -->
     <section class="section section--cta" aria-labelledby="cta-title">
       <div class="container">
@@ -166,7 +259,7 @@
   </main>
 
   <!-- ===== FOOTER / CONTACT: replace the [YOUR ...] placeholders ===== -->
-  <footer class="footer" id="contact">
+  <footer class="footer" id="site-footer">
     <div class="container">
       <div class="footer__inner">
         <div>
@@ -185,6 +278,74 @@
     </div>
   </footer>
 
+  <!-- ===== UNIT WINDOW: shown when Reserve is clicked on a car. Its own Reserve button then opens the contact window (contact.js) ===== -->
+  <div class="modal" id="unit-modal" hidden>
+    <div class="unit" role="dialog" aria-modal="true" aria-labelledby="unit-name">
+      <button class="unit__close" type="button" id="unit-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="card__photo" id="unit-photo"></div>
+      <div class="unit__body">
+        <p class="unit__type" id="unit-type"></p>
+        <h2 class="unit__name" id="unit-name"></h2>
+        <dl class="unit__specs" id="unit-specs"></dl>
+        <div class="unit__footer">
+          <span class="unit__price" id="unit-price"></span>
+          <button class="btn" type="button" data-contact>Reserve</button>
+        </div>
+        <p class="unit__hint">Next, you will see our contact numbers to book this car.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT WINDOW: opened by the headset button in the menu and by the Reserve buttons (contact.js). Numbers are at the top of contact.js ===== -->
+  <div class="modal" id="contact-modal" hidden>
+    <div class="talk" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+      <div class="talk__top">
+        <img class="talk__logo" src="img/logo.png" alt="SugboDrive Car Rental">
+        <button class="talk__close" type="button" id="contact-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="talk__road" aria-hidden="true"></div>
+
+      <div class="talk__body">
+        <h2 class="talk__title" id="contact-title">How can we help?</h2>
+        <p class="talk__sub">Choose a line to see its number.</p>
+
+        <!-- One tab per line, built by contact.js -->
+        <div class="lanes" role="tablist" aria-label="Contact lines" id="contact-tabs"></div>
+
+        <div role="tabpanel" id="contact-panel" aria-live="polite">
+          <p class="talk__desc" id="contact-desc"></p>
+
+          <!-- The number, shown on a license plate -->
+          <div class="plate-wrap">
+            <div class="plate">
+              <span class="plate__label">SugboDrive &bull; Cebu</span>
+              <span class="plate__number" id="contact-number"></span>
+            </div>
+          </div>
+
+          <p class="note">
+            <span class="note__icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 21 12z"/></svg>
+            </span>
+            <span><strong>Call or message</strong> this number from your phone. <span id="contact-tip"></span></span>
+          </p>
+
+          <button class="btn btn--quiet" type="button" id="contact-copy" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span id="contact-copy-label">Copy number</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="main.js"></script>
+  <script src="contact.js"></script>
+  <script src="effects.js"></script>
 </body>
 </html>
